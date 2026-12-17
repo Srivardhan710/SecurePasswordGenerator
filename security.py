@@ -165,12 +165,16 @@ def is_ajax_or_json_request() -> bool:
     return "application/json" in accept and "text/html" not in accept
 
 
-def rate_limit(scope: str, max_requests: int, window_seconds: int, per_user: bool = False):
-    """Apply sliding-window rate limiting to a Flask route."""
+def rate_limit(scope: str, max_requests: int, window_seconds: int, per_user: bool = False, methods: tuple[str, ...] | None = None):
+    """Apply sliding-window rate limiting to a Flask route (optionally scoped to HTTP methods)."""
+    allowed_methods = tuple(m.upper() for m in methods) if methods else None
+
     def decorator(fn):
         @wraps(fn)
         def wrapper(*args, **kwargs):
             if current_app.config.get("RATELIMIT_DISABLED", False):
+                return fn(*args, **kwargs)
+            if allowed_methods is not None and request.method.upper() not in allowed_methods:
                 return fn(*args, **kwargs)
 
             identity = get_client_ip()
@@ -341,11 +345,9 @@ def send_security_email(to_email: str, subject: str, body_text: str) -> bool:
     mail_server = current_app.config.get("MAIL_SERVER", "")
     if not mail_server:
         if not current_app.config.get("IS_PRODUCTION", True):
-            current_app.logger.info(
-                "[DEV-MAIL] To=%s | Subject=%s | Body=%s",
-                to_email,
-                subject,
-                body_text,
+            print(
+                f"[DEV-MAIL] To={to_email} | Subject={subject}\n{body_text}",
+                flush=True,
             )
             return True
         current_app.logger.error("MAIL_SERVER is not configured in production; email not sent.")

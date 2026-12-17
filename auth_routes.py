@@ -31,7 +31,8 @@ def _get_bcrypt():
 
 
 @auth_routes.route("/register", methods=["GET", "POST"])
-@rate_limit("register", max_requests=5, window_seconds=600)
+@rate_limit("register_page", max_requests=60, window_seconds=60, methods=("GET",))
+@rate_limit("register", max_requests=10, window_seconds=600, methods=("POST",))
 def register():
     """Register a new PassGuard account with bcrypt hashing and email verification."""
     if getattr(g, "current_user", None) is not None:
@@ -140,7 +141,8 @@ def verify_email(token: str):
 
 
 @auth_routes.route("/resend-verification", methods=["GET", "POST"])
-@rate_limit("resend_verification", max_requests=3, window_seconds=900)
+@rate_limit("resend_page", max_requests=60, window_seconds=60, methods=("GET",))
+@rate_limit("resend_verification", max_requests=5, window_seconds=900, methods=("POST",))
 def resend_verification():
     """Resend email verification link without leaking account existence."""
     if getattr(g, "current_user", None) is not None:
@@ -176,7 +178,8 @@ def resend_verification():
 
 
 @auth_routes.route("/login", methods=["GET", "POST"])
-@rate_limit("login", max_requests=5, window_seconds=60)
+@rate_limit("login_page", max_requests=60, window_seconds=60, methods=("GET",))
+@rate_limit("login", max_requests=5, window_seconds=60, methods=("POST",))
 def login():
     """Authenticate verified users with rate limiting, account lockout, and session rotation."""
     if getattr(g, "current_user", None) is not None:
@@ -278,7 +281,8 @@ def logout():
 
 
 @auth_routes.route("/forgot-password", methods=["GET", "POST"])
-@rate_limit("forgot_password", max_requests=3, window_seconds=900)
+@rate_limit("forgot_page", max_requests=60, window_seconds=60, methods=("GET",))
+@rate_limit("forgot_password", max_requests=5, window_seconds=900, methods=("POST",))
 def forgot_password():
     """Send an expiring, single-use password reset link without leaking account existence."""
     if getattr(g, "current_user", None) is not None:
@@ -316,7 +320,8 @@ def forgot_password():
 
 
 @auth_routes.route("/reset-password/<token>", methods=["GET", "POST"])
-@rate_limit("reset_password", max_requests=5, window_seconds=900)
+@rate_limit("reset_page", max_requests=60, window_seconds=60, methods=("GET",))
+@rate_limit("reset_password", max_requests=5, window_seconds=900, methods=("POST",))
 def reset_password(token: str):
     """Reset password using an expiring, single-use signed token."""
     ok, user, err_msg = verify_password_reset_token(token)
