@@ -5,8 +5,8 @@
     <!-- Header -->
     <div class="row mb-4">
         <div class="col-12">
-            <h2 class="fw-bold m-0"><i class="bi bi-speedometer2 text-primary me-2"></i>Admin Dashboard</h2>
-            <p class="text-muted text-sm mt-1">Real-time usage statistics and database metrics</p>
+            <h2 class="fw-bold m-0"><i class="bi bi-speedometer2 text-primary me-2"></i>Vault Dashboard</h2>
+            <p class="text-muted text-sm mt-1">Real-time usage statistics and security metrics for your account</p>
         </div>
     </div>
 
@@ -40,17 +40,17 @@
             </div>
         </div>
 
-        <!-- Total Users Card -->
+        <!-- Unique Labels Card -->
         <div class="col-sm-6 col-lg-3">
             <div class="card dashboard-card h-100 p-4 border border-secondary border-opacity-10 bg-card-dark text-start shadow-sm">
                 <div class="d-flex justify-content-between align-items-start mb-3">
-                    <div class="dashboard-stat-label fw-semibold text-muted small uppercase">Total Users</div>
+                    <div class="dashboard-stat-label fw-semibold text-muted small uppercase">Account Labels</div>
                     <div class="dashboard-icon-container bg-success-gradient">
-                        <i class="bi bi-people-fill"></i>
+                        <i class="bi bi-tags-fill"></i>
                     </div>
                 </div>
-                <div class="dashboard-stat-val display-5 fw-bold text-theme-primary mb-1">{{ total_users }}</div>
-                <div class="text-xs text-muted">Unique username sessions</div>
+                <div class="dashboard-stat-val display-5 fw-bold text-theme-primary mb-1">{{ unique_labels }}</div>
+                <div class="text-xs text-muted">Unique labels in your vault</div>
             </div>
         </div>
 
@@ -84,7 +84,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
                         <h4 class="fw-bold m-0 text-theme-primary">Recent Generations</h4>
-                        <p class="text-muted small m-0">Latest 10 activities on this server</p>
+                        <p class="text-muted small m-0">Latest 10 records in your private vault</p>
                     </div>
                     <a href="{{ url_for('main.history') }}" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold">
                         View All logs <i class="bi bi-arrow-right ms-1"></i>

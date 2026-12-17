@@ -6,6 +6,7 @@
     <!-- CSRF Token for Secure AJAX requests -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>PassGuard - Secure Password Generator</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
     
     <!-- Google Fonts for Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,24 +39,50 @@
             </button>
             
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}" href="{{ url_for('main.index') }}">
-                            <i class="bi bi-key-fill me-1"></i> Generator
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.endpoint == 'main.history' %}active{% endif %}" href="{{ url_for('main.history') }}">
-                            <i class="bi bi-clock-history me-1"></i> History
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}">
-                            <i class="bi bi-speedometer2 me-1"></i> Dashboard
-                        </a>
-                    </li>
+                <ul class="navbar-nav ms-auto align-items-center gap-lg-1">
+                    {% if g.current_user %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}" href="{{ url_for('main.index') }}">
+                                <i class="bi bi-key-fill me-1"></i> Generator
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'main.history' %}active{% endif %}" href="{{ url_for('main.history') }}">
+                                <i class="bi bi-clock-history me-1"></i> History
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <span class="user-pill small fw-semibold">
+                                <i class="bi bi-shield-check text-success me-1"></i>{{ g.current_user.username }}
+                            </span>
+                        </li>
+                        <li class="nav-item mt-2 mt-lg-0">
+                            <form action="{{ url_for('auth.logout') }}" method="POST" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger px-3 py-1.5 fw-semibold">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'auth.login' %}active{% endif %}" href="{{ url_for('auth.login') }}">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.endpoint == 'auth.register' %}active{% endif %}" href="{{ url_for('auth.register') }}">
+                                <i class="bi bi-person-plus-fill me-1"></i> Create Account
+                            </a>
+                        </li>
+                    {% endif %}
                     <!-- Theme Toggle Switch -->
-                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                    <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
                         <button id="theme-toggle" class="btn btn-theme-toggle" aria-label="Toggle Dark/Light Mode">
                             <i class="bi bi-sun-fill sun-icon d-none"></i>
                             <i class="bi bi-moon-stars-fill moon-icon"></i>

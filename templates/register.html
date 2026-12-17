@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-8 col-lg-5">
+        <div class="card card-custom p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="shield-badge-container mx-auto mb-3">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="PassGuard Logo" class="shield-logo-img">
+                </div>
+                <h2 class="fw-bold m-0">Create PassGuard Account</h2>
+                <p class="text-muted text-sm mt-1">Email verification required before first sign-in</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="hp-field" aria-hidden="true">
+                    {{ form.website_url() }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold label-custom small uppercase">Username</label>
+                    <div class="input-group input-group-custom">
+                        <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                        {{ form.username(class="form-control", placeholder="e.g. cyber_knight_24", autocomplete="username") }}
+                    </div>
+                    {% for err in form.username.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold label-custom small uppercase">Email Address</label>
+                    <div class="input-group input-group-custom">
+                        <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                        {{ form.email(class="form-control", placeholder="you@example.com", autocomplete="email") }}
+                    </div>
+                    {% for err in form.email.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold label-custom small uppercase">Password</label>
+                    <div class="input-group input-group-custom">
+                        <span class="input-group-text"><i class="bi bi-shield-lock-fill"></i></span>
+                        {{ form.password(class="form-control", placeholder="Min 10 chars, upper, lower, digit, symbol", autocomplete="new-password") }}
+                    </div>
+                    {% for err in form.password.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirm_password" class="form-label fw-semibold label-custom small uppercase">Confirm Password</label>
+                    <div class="input-group input-group-custom">
+                        <span class="input-group-text"><i class="bi bi-check2-circle"></i></span>
+                        {{ form.confirm_password(class="form-control", placeholder="Re-enter password", autocomplete="new-password") }}
+                    </div>
+                    {% for err in form.confirm_password.errors %}
+                        <div class="text-danger small mt-1">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-gradient btn-lg w-100 py-2.5 fw-bold mb-3">
+                    <i class="bi bi-person-plus-fill me-2"></i>Create Account
+                </button>
+            </form>
+
+            <div class="text-center small text-muted">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}" class="fw-semibold text-decoration-none">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

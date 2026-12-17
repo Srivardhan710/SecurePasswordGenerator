@@ -83,9 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
             btnGenerate.querySelector(".btn-text").innerHTML = "Analyzing Entropy & Generating...";
 
             // 4. Build request payload
+            const honeypotInput = form.querySelector('input[name="website_url"]');
             const payload = {
                 username: usernameInput.value,
                 length: parseInt(lengthSlider.value),
+                website_url: honeypotInput ? honeypotInput.value : "",
                 csrf_token: csrfToken  // Include for Flask-WTF validation
             };
 
@@ -99,6 +101,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     },
                     body: new URLSearchParams(payload)
                 });
+
+                if (response.status === 401) {
+                    showToast("Session expired. Redirecting to sign in...", true);
+                    setTimeout(() => { window.location.href = "/login"; }, 800);
+                    return;
+                }
 
                 const data = await response.json();
 
@@ -216,6 +224,29 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // CSP-safe delegated handlers for history table actions
+    document.querySelectorAll(".btn-table-reveal").forEach((btn) => {
+        btn.addEventListener("click", () => toggleTablePassword(btn));
+    });
+
+    document.querySelectorAll(".btn-table-copy").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const group = btn.closest(".table-password-group");
+            const input = group ? group.querySelector(".table-password-input") : null;
+            if (input) {
+                copyTablePassword(btn, input.value);
+            }
+        });
+    });
+
+    document.querySelectorAll(".delete-record-form").forEach((delForm) => {
+        delForm.addEventListener("submit", (e) => {
+            if (!window.confirm("Are you sure you want to delete this log entry?")) {
+                e.preventDefault();
+            }
+        });
+    });
 });
 
 // -------------------------------------------------------------

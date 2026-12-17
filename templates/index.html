@@ -15,12 +15,15 @@
 
             <!-- Username Form -->
             <form id="generator-form" novalidate>
-                <!-- CSRF Token -->
+                <!-- CSRF Token & Anti-Bot Honeypot -->
                 {{ form.hidden_tag() }}
+                <div class="hp-field" aria-hidden="true">
+                    {{ form.website_url() }}
+                </div>
 
-                <!-- Username Input Group -->
+                <!-- Account Label Input Group -->
                 <div class="mb-4 text-start">
-                    <label for="username" class="form-label fw-semibold label-custom small uppercase">Username</label>
+                    <label for="username" class="form-label fw-semibold label-custom small uppercase">Account Label</label>
                     <div class="input-group input-group-custom">
                         <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
                         {{ form.username(class="form-control", placeholder="e.g. cyber_knight_24", autocomplete="off")
