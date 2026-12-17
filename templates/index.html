@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card card-custom p-4 p-md-5 text-center fade-in">
+            <!-- App Branding -->
+            <div class="app-branding mb-4">
+                <div class="shield-badge-container mx-auto mb-3">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="PassGuard Logo" class="shield-logo-img">
+                </div>
+                <h2 class="fw-bold m-0">Generate Secure Password</h2>
+
+            </div>
+
+            <!-- Username Form -->
+            <form id="generator-form" novalidate>
+                <!-- CSRF Token -->
+                {{ form.hidden_tag() }}
+
+                <!-- Username Input Group -->
+                <div class="mb-4 text-start">
+                    <label for="username" class="form-label fw-semibold label-custom small uppercase">Username</label>
+                    <div class="input-group input-group-custom">
+                        <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                        {{ form.username(class="form-control", placeholder="e.g. cyber_knight_24", autocomplete="off")
+                        }}
+                    </div>
+                    <!-- Inline validation error container -->
+                    <div id="username-error" class="text-danger mt-1 small d-none"></div>
+                </div>
+
+                <!-- Password Length Slider Group (Bonus feature) -->
+                <div class="mb-4 text-start">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="length" class="form-label fw-semibold label-custom small uppercase m-0">Password
+                            Length</label>
+                        <span id="length-display" class="badge bg-primary-gradient px-2.5 py-1.5 fw-bold">16</span>
+                    </div>
+                    <div class="range-slider-container">
+                        {{ form.length(class="form-range", min="8", max="64", id="length-slider") }}
+                        <div class="d-flex justify-content-between label-custom small mt-1">
+                            <span>8</span>
+                            <span>32</span>
+                            <span>64</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button type="submit" id="btn-generate" class="btn btn-gradient btn-lg w-100 py-3 mb-4 fw-bold">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                    <span class="btn-text"><i class="bi bi-cpu-fill me-2"></i>Generate Password</span>
+                </button>
+            </form>
+
+            <!-- Results Card Container (Hidden or placeholder state initially) -->
+            <div id="result-container" class="mt-2 text-start d-none">
+                <hr class="border-secondary opacity-25 mb-4">
+
+                <label class="form-label fw-semibold label-custom small uppercase mb-2">Generated Password</label>
+
+                <!-- Output Textbox & Copy / Toggle Actions -->
+                <div class="input-group input-group-custom password-output-group mb-3">
+                    <input type="password" id="password-output"
+                        class="form-control font-monospace text-center fs-4 fw-bold" readonly value="">
+
+                    <button class="btn btn-action" id="btn-toggle-visibility" type="button" title="Toggle Visibility">
+                        <i class="bi bi-eye-slash-fill"></i>
+                    </button>
+
+                    <button class="btn btn-action" id="btn-copy" type="button" title="Copy to Clipboard">
+                        <i class="bi bi-clipboard-plus-fill"></i>
+                    </button>
+                </div>
+
+                <!-- Dynamic Strength Meter -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-semibold label-custom small uppercase">Strength Meter</span>
+                        <span id="strength-label" class="badge fw-bold uppercase">Strong</span>
+                    </div>
+                    <div class="progress progress-custom" style="height: 8px;">
+                        <div id="strength-progress-bar" class="progress-bar" role="progressbar" style="width: 0%;"
+                            aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <!-- Password Entropy Score -->
+                <div
+                    class="d-flex justify-content-between align-items-center bg-card-dark p-3 rounded-3 mb-4 shadow-sm border border-secondary border-opacity-10">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-lightning-charge-fill text-warning me-2 fs-5"></i>
+                        <div>
+                            <div class="small fw-semibold text-theme-primary">Entropy Score</div>
+                            <div class="text-xs text-muted">Theoretical strength calculation</div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <span id="entropy-score" class="fs-4 fw-bold text-theme-primary">0</span>
+                        <span class="text-muted small"> bits</span>
+                    </div>
+                </div>
+
+                <!-- Rule Compliance Badges (Visual Feedback) -->
+                <div class="row g-2">
+                    <div class="col-6">
+                        <div
+                            class="rule-badge d-flex align-items-center p-2 rounded bg-card-dark border border-secondary border-opacity-10">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span class="text-xs">Min 2 Uppercase</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div
+                            class="rule-badge d-flex align-items-center p-2 rounded bg-card-dark border border-secondary border-opacity-10">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span class="text-xs">Min 2 Lowercase</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div
+                            class="rule-badge d-flex align-items-center p-2 rounded bg-card-dark border border-secondary border-opacity-10">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span class="text-xs">Min 2 Digits</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div
+                            class="rule-badge d-flex align-items-center p-2 rounded bg-card-dark border border-secondary border-opacity-10">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span class="text-xs">Min 2 Symbols</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold m-0"><i class="bi bi-speedometer2 text-primary me-2"></i>Admin Dashboard</h2>
+            <p class="text-muted text-sm mt-1">Real-time usage statistics and database metrics</p>
+        </div>
+    </div>
+
+    <!-- Analytics Cards Grid -->
+    <div class="row g-4 mb-5">
+        <!-- Total Passwords Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card dashboard-card h-100 p-4 border border-secondary border-opacity-10 bg-card-dark text-start shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="dashboard-stat-label fw-semibold text-muted small uppercase">Total Generated</div>
+                    <div class="dashboard-icon-container bg-primary-gradient">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                </div>
+                <div class="dashboard-stat-val display-5 fw-bold text-theme-primary mb-1">{{ total_generated }}</div>
+                <div class="text-xs text-muted">All-time count in DB</div>
+            </div>
+        </div>
+
+        <!-- Today's Passwords Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card dashboard-card h-100 p-4 border border-secondary border-opacity-10 bg-card-dark text-start shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="dashboard-stat-label fw-semibold text-muted small uppercase">Generated Today</div>
+                    <div class="dashboard-icon-container bg-info-gradient">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                </div>
+                <div class="dashboard-stat-val display-5 fw-bold text-theme-primary mb-1">{{ today_generated }}</div>
+                <div class="text-xs text-muted">Since midnight today</div>
+            </div>
+        </div>
+
+        <!-- Total Users Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card dashboard-card h-100 p-4 border border-secondary border-opacity-10 bg-card-dark text-start shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="dashboard-stat-label fw-semibold text-muted small uppercase">Total Users</div>
+                    <div class="dashboard-icon-container bg-success-gradient">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+                <div class="dashboard-stat-val display-5 fw-bold text-theme-primary mb-1">{{ total_users }}</div>
+                <div class="text-xs text-muted">Unique username sessions</div>
+            </div>
+        </div>
+
+        <!-- Most Recent Activity Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card dashboard-card h-100 p-4 border border-secondary border-opacity-10 bg-card-dark text-start shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="dashboard-stat-label fw-semibold text-muted small uppercase">Latest Activity</div>
+                    <div class="dashboard-icon-container bg-warning-gradient">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                </div>
+                {% if most_recent %}
+                    <div class="fw-bold text-theme-primary fs-5 text-truncate mb-1">{{ most_recent.username }}</div>
+                    <div class="text-xs text-muted">
+                        Length: <span class="fw-semibold text-theme-primary">{{ most_recent.password_length }} ch</span><br>
+                        <span class="font-monospace">{{ most_recent.created_at.strftime('%H:%M:%S') }}</span>
+                    </div>
+                {% else %}
+                    <div class="dashboard-stat-val display-6 text-muted mb-1">—</div>
+                    <div class="text-xs text-muted">No passwords generated yet</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Log Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-custom p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold m-0 text-theme-primary">Recent Generations</h4>
+                        <p class="text-muted small m-0">Latest 10 activities on this server</p>
+                    </div>
+                    <a href="{{ url_for('main.history') }}" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold">
+                        View All logs <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                <div class="table-responsive rounded-3 border border-secondary border-opacity-10 bg-card-dark shadow-sm">
+                    <table class="table table-custom align-middle m-0">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 80px;">ID</th>
+                                <th scope="col">Username</th>
+                                <th scope="col" style="width: 150px;">Password Length</th>
+                                <th scope="col" style="width: 250px;">Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if recent_activity %}
+                                {% for r in recent_activity %}
+                                    <tr>
+                                        <td><span class="text-muted small fw-semibold">#{{ r.id }}</span></td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-icon-container me-2">
+                                                    <i class="bi bi-person-fill"></i>
+                                                </div>
+                                                <span class="fw-semibold text-theme-primary">{{ r.username }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary-gradient fw-bold">{{ r.password_length }} characters</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted small font-monospace">{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-5">
+                                        <i class="bi bi-database-dash text-muted display-4 mb-3 d-block"></i>
+                                        <span class="text-muted fw-semibold">No recent activity logs.</span>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

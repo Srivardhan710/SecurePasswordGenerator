@@ -1,0 +1,683 @@
+/* -------------------------------------------------------------
+ * PASSGUARD - SECURE PASSWORD GENERATOR DESIGN SYSTEM (VANILLA CSS)
+ * ------------------------------------------------------------- */
+
+/* Theme Variables Definition */
+:root {
+    /* Dark Theme (Default) - High-Contrast Dark Blue & Cyber Accents */
+    --bg-color: #0b0f19;
+    --card-bg: #111827;
+    --card-darker: #070a13;
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    
+    --border-color: rgba(255, 255, 255, 0.16);
+    --border-focus: #3b82f6;
+    
+    --nav-bg: rgba(17, 24, 39, 0.9);
+    
+    /* Brand Gradients & States */
+    --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    --secondary-gradient: linear-gradient(135deg, #64748b 0%, #334155 100%);
+    --success-gradient: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    --danger-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    --info-gradient: linear-gradient(135deg, #06b6d4 0%, #0e7490 100%);
+    
+    /* Accents */
+    --glow-color: rgba(59, 130, 246, 0.45);
+    --input-bg: #090d16;
+    --slider-track-bg: #374151;
+    --shadow-soft: 0 15px 35px -5px rgba(0, 0, 0, 0.6), 0 0 2px 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] {
+    /* Light Theme - High-Contrast White & Soft Blue Accents */
+    --bg-color: #eef2f7;
+    --card-bg: #ffffff;
+    --card-darker: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    
+    --border-color: rgba(15, 23, 42, 0.14);
+    --border-focus: #2563eb;
+    
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    
+    --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --secondary-gradient: linear-gradient(135deg, #64748b 0%, #334155 100%);
+    --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --info-gradient: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+    
+    --glow-color: rgba(37, 99, 235, 0.18);
+    --input-bg: #f8fafc;
+    --slider-track-bg: #cbd5e1;
+    --shadow-soft: 0 10px 30px -10px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Base Body Styles */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Explicit text overrides to prevent Bootstrap default text colors from rendering dark headings on dark background */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-theme-primary {
+    color: var(--text-primary) !important;
+}
+
+.text-theme-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* -------------------------------------------------------------
+ * BACKGROUND ANIMATION
+ * ------------------------------------------------------------- */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -10;
+    background: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+
+/* -------------------------------------------------------------
+ * NAVIGATION BAR
+ * ------------------------------------------------------------- */
+.navbar-custom {
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.brand-text {
+    color: var(--text-primary);
+    font-size: 1.45rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar-logo {
+    border: 1px solid var(--border-color);
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.brand-sub {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-icon-container {
+    background: var(--primary-gradient);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.logo-icon {
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.navbar-custom .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--text-primary);
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+.navbar-custom .nav-link.active {
+    color: #ffffff !important;
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+/* Theme Toggle Button */
+.btn-theme-toggle {
+    background: var(--card-darker);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+    border-color: var(--border-focus);
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+/* -------------------------------------------------------------
+ * PREMIUM CARDS & WRAPPERS
+ * ------------------------------------------------------------- */
+.card-custom {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-soft);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bg-card-dark {
+    background-color: var(--card-darker);
+    transition: background-color 0.3s ease;
+}
+
+/* Shield Badge Animation */
+.shield-badge-container {
+    width: 76px;
+    height: 76px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.shield-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.shield-badge-container::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transform: rotate(45deg);
+    animation: shine 4s ease-in-out infinite;
+}
+
+.shield-icon {
+    font-size: 2.2rem;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    10% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* -------------------------------------------------------------
+ * FORMS & INPUT CONTROLS
+ * ------------------------------------------------------------- */
+.form-label.uppercase {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.input-group-custom {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group-custom:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--glow-color);
+}
+
+.input-group-custom .input-group-text {
+    background-color: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    padding-left: 1.1rem;
+}
+
+.input-group-custom .form-control {
+    background-color: transparent;
+    border: none;
+    color: var(--text-primary) !important;
+    padding: 0.85rem 1rem;
+    font-weight: 500;
+}
+
+.input-group-custom .form-control:focus {
+    box-shadow: none;
+}
+
+/* Range Slider */
+.form-range::-webkit-slider-runnable-track {
+    background: var(--card-darker);
+    height: 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--primary-gradient);
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(59, 130, 246, 0.4);
+    transition: transform 0.1s ease;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.bg-primary-gradient {
+    background: var(--primary-gradient) !important;
+    color: #ffffff !important;
+}
+
+.bg-secondary-gradient {
+    background: var(--secondary-gradient) !important;
+    color: #ffffff !important;
+}
+
+.bg-success-gradient {
+    background: var(--success-gradient) !important;
+    color: #ffffff !important;
+}
+
+.bg-danger-gradient {
+    background: var(--danger-gradient) !important;
+    color: #ffffff !important;
+}
+
+.bg-warning-gradient {
+    background: var(--warning-gradient) !important;
+    color: #ffffff !important;
+}
+
+.bg-info-gradient {
+    background: var(--info-gradient) !important;
+    color: #ffffff !important;
+}
+
+/* -------------------------------------------------------------
+ * BUTTON STYLINGS
+ * ------------------------------------------------------------- */
+.btn-gradient {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-gradient:hover {
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+.btn-gradient:active {
+    transform: translateY(0);
+}
+
+.btn-action {
+    background-color: var(--card-darker);
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    color: var(--border-focus);
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+/* -------------------------------------------------------------
+ * PASSWORD GENERATED DISPLAY & ACTIONS
+ * ------------------------------------------------------------- */
+.password-output-group {
+    background-color: var(--card-darker) !important;
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.password-output-group .form-control {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    letter-spacing: 1px;
+}
+
+/* Progress & Strength Meter */
+.progress-custom {
+    background-color: var(--card-darker) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Strength Colors mapping */
+.strength-weak { background-color: #ef4444 !important; }
+.strength-medium { background-color: #f59e0b !important; }
+.strength-strong { background-color: #10b981 !important; }
+.strength-very-strong { background-color: #06b6d4 !important; }
+
+.badge.uppercase {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.rule-badge {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.rule-badge span {
+    color: var(--text-secondary);
+}
+
+/* -------------------------------------------------------------
+ * HISTORY & DASHBOARD TABLES
+ * ------------------------------------------------------------- */
+.table-custom {
+    color: var(--text-primary);
+}
+
+.table-custom th {
+    background-color: var(--card-darker) !important;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.table-custom td {
+    background-color: transparent !important;
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-primary);
+}
+
+.table-custom tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Obfuscated Passwords in Tables */
+.table-password-group {
+    max-width: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-password-group .form-control {
+    background-color: var(--card-darker) !important;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary) !important;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+}
+
+.table-password-group .btn {
+    border: 1px solid var(--border-color);
+    background-color: var(--card-darker);
+    color: var(--text-secondary);
+}
+
+.table-password-group .btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(59, 130, 246, 0.12);
+}
+
+/* Action button items */
+.btn-action-success {
+    background: var(--success-gradient);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-action-success:hover {
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.35);
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+
+.btn-action-danger {
+    background: var(--danger-gradient);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-action-danger:hover {
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.35);
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+
+.btn-icon-danger {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.btn-icon-danger:hover {
+    color: #ef4444;
+    background-color: rgba(239, 68, 68, 0.1);
+    transform: scale(1.1);
+}
+
+/* Avatar profile decoration */
+.avatar-icon-container {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+/* -------------------------------------------------------------
+ * PAGINATION
+ * ------------------------------------------------------------- */
+.pagination-custom .page-link {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.pagination-custom .page-link:hover {
+    background-color: var(--card-darker);
+    border-color: var(--border-focus);
+    color: var(--text-primary);
+}
+
+.pagination-custom .page-item.active .page-link {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+}
+
+.pagination-custom .page-item.disabled .page-link {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* -------------------------------------------------------------
+ * DASHBOARD CARDS & ANALTICS
+ * ------------------------------------------------------------- */
+.dashboard-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    border-color: var(--border-focus) !important;
+}
+
+.dashboard-icon-container {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* -------------------------------------------------------------
+ * TOAST NOTIFICATIONS & MODALS
+ * ------------------------------------------------------------- */
+.toast-custom {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-soft) !important;
+    border-radius: 12px !important;
+}
+
+.modal-custom {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+/* -------------------------------------------------------------
+ * UTILITIES & TRANSITIONS
+ * ------------------------------------------------------------- */
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-md { font-size: 1rem; }
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CSS Loader Animation for Generate Button */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Custom label class to override Bootstrap's text-muted with high-contrast text-secondary */
+.label-custom {
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+}
+
+/* Higher contrast slider track settings */
+.form-range::-webkit-slider-runnable-track {
+    background: var(--slider-track-bg) !important;
+    height: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.form-range::-moz-range-track {
+    background: var(--slider-track-bg) !important;
+    height: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+/* Accessible input placeholder styling */
+input::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.65 !important;
+}
+input::-webkit-input-placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.65 !important;
+}
+input::-moz-placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.65 !important;
+}
+input:-ms-input-placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.65 !important;
+}
+
+
